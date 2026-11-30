@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+}
+
+:root {
+  --canvas: #fdf7f8;
+  --surface: #ffffff;
+  --surface-tint: #fff2f4;
+  --border-hairline: #f1dfe3;
+  --ink-primary: #2d1b22;
+  --ink-secondary: #684955;
+  --ink-muted: #92717e;
+  --accent: #be123c;
+  --accent-bright: #e11d48;
+  --accent-soft: #ffe4e8;
+}
+
+html,
+body {
+  color-scheme: light;
+  background-color: #fdf7f8;
+  color: #2d1b22;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-editorial {
+  font-family: var(--font-playfair), ui-serif, Georgia, serif;
+  text-wrap: balance;
+}
+
+/* Subtle warm linen stationery dot pattern */
+.stationery-bg {
+  background-color: #fdf7f8;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(251, 207, 232, 0.42) 0%, transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(254, 205, 211, 0.45) 0%, transparent 46%),
+    radial-gradient(circle at 50% 45%, rgba(255, 241, 242, 0.7) 0%, transparent 65%);
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(var(--drift, 40px), 108vh, 0) rotate(var(--spin, 260deg));
+    opacity: 0;
+  }
+}
+
+@keyframes sparkleBurst {
+  0% {
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 0) scale(0.55) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(-50% + var(--dx)), calc(-50% + var(--dy)), 0) scale(1.25) rotate(var(--rot));
+  }
+}
+
+.animate-petal {
+  animation: petalFall var(--dur, 14s) linear var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-sparkle-burst {
+  animation: sparkleBurst 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-petal,
+  .animate-sparkle-burst {
+    animation: none !important;
+  }
+}

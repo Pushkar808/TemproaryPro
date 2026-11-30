@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>A Special Question For Aachu ✨</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;1,600&amp;family=Caveat:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .font-serif-romantic {
+      font-family: 'Playfair Display', serif;
+    }
+    .font-handwritten {
+      font-family: 'Caveat', cursive;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(244, 114, 182, 0.4); }
+      50% { box-shadow: 0 0 35px rgba(244, 114, 182, 0.75); }
+    }
+    @keyframes bounceSubtle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+    .animate-glow {
+      animation: pulseGlow 2.5s ease-in-out infinite;
+    }
+    .animate-bounce-subtle {
+      animation: bounceSubtle 2s ease-in-out infinite;
+    }
+    /* Heart particle burst */
+    .sparkle-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 100;
+      animation: popUpFade 1.4s ease-out forwards;
+    }
+    @keyframes popUpFade {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.4) rotate(var(--rot));
+      }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-rose-50 via-pink-50 to-purple-50 text-slate-800 min-h-screen flex flex-col justify-center items-center p-4 relative overflow-x-hidden selection:bg-pink-200">
+<!-- Floating ambient background blobs -->
+<div class="fixed top-[-80px] left-[-80px] w-64 h-64 bg-pink-200/50 rounded-full blur-3xl pointer-events-none"></div>
+<div class="fixed bottom-[-60px] right-[-60px] w-72 h-72 bg-purple-200/50 rounded-full blur-3xl pointer-events-none"></div>
+<div class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-rose-100/40 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Audio Toggle / Sound Effect Banner -->
+<div class="w-full max-w-sm flex justify-between items-center px-2 mb-3 z-20">
+<div class="flex items-center space-x-1.5 px-3 py-1 bg-white/70 backdrop-blur-md rounded-full shadow-sm border border-pink-100">
+<span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+<span class="text-xs font-semibold text-rose-600 tracking-wide uppercase">Handcrafted for Aachu 💖</span>
+</div>
+<button class="p-2 px-3 rounded-full bg-white/80 hover:bg-white backdrop-blur-md border border-pink-100 shadow-sm text-xs font-medium text-slate-600 flex items-center gap-1.5 transition active:scale-95" id="soundToggle" onclick="toggleMute()">
+<span id="soundIcon">🔊</span>
+<span class="text-[11px]" id="soundText">Sound On</span>
+</button>
+</div>
+<!-- MAIN APP CONTAINER (Screen Flow) -->
+<main class="w-full max-w-sm relative z-10">
+<!-- STEP 1: WELCOME & CURIOSITY HOOK -->
+<section class="bg-white/80 backdrop-blur-xl border border-white/60 shadow-xl rounded-3xl p-6 text-center transition-all duration-500 flex flex-col items-center" id="step1">
+<div class="w-20 h-20 bg-gradient-to-tr from-pink-400 to-rose-300 rounded-2xl flex items-center justify-center text-4xl shadow-md mb-5 animate-float">
+        💌
+      </div>
+<span class="text-xs font-bold text-rose-500 uppercase tracking-widest bg-rose-50 px-3 py-1 rounded-full border border-rose-100">HEY AACHU! 💖</span>
+<h1 class="font-serif-romantic text-2xl font-bold text-slate-800 mt-3 mb-2 leading-tight">
+        A little universe handcrafted for Aachu...
+      </h1>
+<p class="text-sm text-slate-600 mb-6 leading-relaxed">
+        Who would’ve thought that matching on a dating app and sending a goofy first message like <span class="font-semibold text-rose-500 bg-rose-50 px-1.5 py-0.5 rounded">"Yhan bhi AI"</span> would turn into the best thing that ever happened to me?
+      </p>
+<div class="w-full bg-rose-50/70 border border-rose-100/80 rounded-2xl p-4 mb-6 text-left relative overflow-hidden">
+<div class="flex items-start gap-3">
+<span class="text-2xl">🤖✨</span>
+<div>
+<p class="text-xs font-bold text-slate-800">A journey from "Yhan bhi AI" to right now</p>
+<p class="text-xs text-slate-500 mt-0.5">3 cute memories before a very important question.</p>
+</div>
+</div>
+</div>
+<button class="w-full py-3.5 bg-gradient-to-r from-rose-500 via-pink-500 to-rose-500 hover:from-rose-600 hover:to-pink-600 text-white font-semibold rounded-2xl shadow-lg shadow-pink-500/25 active:scale-98 transition flex items-center justify-center gap-2 group" onclick="goToStep(2)">
+<span>Let's Begin, Aachu</span>
+<span class="text-lg transition-transform group-hover:translate-x-1">→</span>
+</button>
+</section>
+<!-- STEP 2: INTERACTIVE MEMORY / REASONS CARDS -->
+<section class="hidden bg-white/80 backdrop-blur-xl border border-white/60 shadow-xl rounded-3xl p-6 transition-all duration-500" id="step2">
+<div class="flex items-center justify-between mb-4">
+<span class="text-xs font-bold text-rose-500 uppercase tracking-widest bg-rose-50 px-2.5 py-0.5 rounded-full">Our Story</span>
+<span class="text-xs font-medium text-slate-400" id="cardCounter">1 of 3</span>
+</div>
+<h2 class="font-serif-romantic text-xl font-bold text-slate-800 mb-4 text-center">
+        Reasons I can't stop smiling around you
+      </h2>
+<!-- Card container with flip / tap interaction -->
+<div class="cursor-pointer bg-gradient-to-b from-pink-50/90 to-rose-50/50 border border-pink-200/70 rounded-2xl p-6 min-h-[230px] flex flex-col justify-center items-center text-center shadow-inner relative transition-transform active:scale-98" id="memoryCard" onclick="tapNextMemory()">
+<div class="text-5xl mb-3 animate-bounce-subtle" id="cardEmoji">
+          🤖✨
+        </div>
+<h3 class="font-bold text-slate-800 text-base mb-1" id="cardTitle">
+          The First Text: "Yhan bhi AI" 🤖✨
+        </h3>
+<p class="text-xs text-slate-600 leading-relaxed max-w-[250px]" id="cardDesc">
+          Of all the smooth openers in the world, I opened with "Yhan bhi AI" on that dating app! But you laughed, matched my energy, and turned a quirky line into the sweetest start ever.
+        </p>
+<span class="mt-4 text-[11px] font-semibold text-rose-500 flex items-center gap-1 bg-white/80 px-2.5 py-1 rounded-full shadow-xs">
+<span>Tap to reveal next chapter</span>
+<span>✨</span>
+</span>
+</div>
+<!-- Action buttons -->
+<div class="mt-5 flex gap-2">
+<button class="w-1/3 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold rounded-2xl transition active:scale-95" onclick="goToStep(1)">
+          Back
+        </button>
+<button class="w-2/3 py-3 bg-gradient-to-r from-rose-500 to-pink-500 text-white text-xs font-semibold rounded-2xl shadow-md shadow-pink-500/20 transition active:scale-95 flex items-center justify-center gap-1.5" id="nextToProposalBtn" onclick="goToStep(3)">
+<span>The big question</span>
+<span>💌</span>
+</button>
+</div>
+</section>
+<!-- STEP 3: THE PROPOSAL (THE MAIN EVENT) -->
+<section class="hidden bg-white/85 backdrop-blur-xl border border-white/60 shadow-2xl rounded-3xl p-6 text-center transition-all duration-500 relative overflow-hidden" id="step3">
+<!-- Glow decoration -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-pink-300/30 rounded-full blur-2xl"></div>
+<div class="inline-flex p-3 bg-rose-100 rounded-full text-rose-500 mb-3 animate-pulse">
+<svg class="w-8 h-8 fill-current" viewbox="0 0 24 24">
+<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+</svg>
+</div>
+<span class="block text-xs font-bold text-rose-500 uppercase tracking-widest mb-1">From the bottom of my heart</span>
+<h2 class="font-serif-romantic text-2xl font-extrabold text-slate-800 leading-tight mb-2">
+        Aachu, will you be my girlfriend? 💍✨
+      </h2>
+<p class="font-handwritten text-lg text-rose-600 mb-5 leading-relaxed font-semibold">
+        "From that silly 'Yhan bhi AI' text to every moment with you, I know for sure: I choose you, every single day."
+      </p>
+<!-- Love meter bar / Cute interactive touch -->
+<div class="bg-rose-50 border border-rose-100 rounded-2xl p-3 mb-6">
+<div class="flex justify-between items-center text-xs font-semibold text-slate-600 mb-1">
+<span>From 'Yhan bhi AI' to...</span>
+<span class="text-rose-500 font-bold">1000% Certain Love ∞</span>
+</div>
+<div class="w-full h-2.5 bg-rose-200/50 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-pink-400 to-rose-500 rounded-full w-full animate-pulse"></div>
+</div>
+</div>
+<!-- DECISION ZONE (Yes Button + Dodging 'No' Button) -->
+<div class="relative min-h-[140px] flex flex-col justify-center items-center gap-3 w-full" id="buttonsZone">
+<!-- YES BUTTON -->
+<button class="w-full py-4 bg-gradient-to-r from-emerald-500 via-rose-500 to-pink-500 hover:brightness-105 text-white font-bold text-base rounded-2xl shadow-xl shadow-rose-500/30 transition transform active:scale-95 flex items-center justify-center gap-2 animate-glow" id="yesBtn" onclick="celebrateYes()">
+<span>YES! A thousand times yes 💕</span>
+</button>
+<!-- PLAYFUL DODGING NO BUTTON -->
+<button class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-500 font-medium text-xs rounded-xl border border-slate-200/60 transition-all duration-200 select-none" id="noBtn" onclick="dodgeNo()" onmouseover="dodgeNo()">
+          I need to think about it... 🙈
+        </button>
+</div>
+<!-- Playful caption beneath -->
+<p class="text-[11px] text-slate-400 mt-2 italic" id="hintText">
+        (Tip: The "Yes" button makes dreams come true, Aachu!)
+      </p>
+</section>
+<!-- STEP 4: CELEBRATION / SUCCESS SCREEN -->
+<section class="hidden bg-white/90 backdrop-blur-xl border border-rose-200 shadow-2xl rounded-3xl p-6 text-center transition-all duration-500 relative overflow-hidden" id="step4">
+<!-- Confetti / Heart Burst Canvas -->
+<canvas class="absolute inset-0 pointer-events-none z-0" id="confettiCanvas"></canvas>
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-24 h-24 bg-gradient-to-tr from-rose-500 to-pink-400 text-white rounded-3xl flex items-center justify-center text-5xl shadow-xl mb-4 animate-bounce">
+          💖
+        </div>
+<span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full uppercase tracking-widest border border-emerald-100 mb-2">
+          SHE SAID YES! 🎉💖
+        </span>
+<h2 class="font-serif-romantic text-2xl font-bold text-slate-800 mb-2">
+          You made me the happiest person alive, Aachu!
+        </h2>
+<p class="text-sm text-slate-600 mb-6 leading-relaxed">
+          Official relationship unlocked: From <span class="font-semibold text-rose-500">"Yhan bhi AI"</span> on a dating app to forever girlfriend! Best match in algorithm history 🥹💘
+        </p>
+<!-- Our First Official Date Card / Certificate -->
+<div class="w-full bg-gradient-to-br from-rose-50 to-pink-50/60 border border-pink-200/80 rounded-2xl p-4 text-left mb-6 shadow-sm">
+<div class="flex items-center gap-2 mb-2">
+<span class="text-lg">🎟️</span>
+<span class="text-xs font-bold text-slate-800">VIP Certificate: Aachu &amp; Her Favorite Person</span>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed">
+            Official boyfriend privileges unlocked: unlimited dessert runs, listening to your stories forever, and constant reminders of how gorgeous you are. 🍦✨
+          </p>
+<div class="mt-3 pt-2 border-t border-pink-100 flex items-center justify-between text-[11px] text-rose-500 font-semibold">
+<span>Status: Officially Dating</span>
+<span>♾️ Days &amp; Counting</span>
+</div>
+</div>
+<!-- Share / Screenshot note -->
+<div class="flex flex-col gap-2 w-full">
+<button class="w-full py-3.5 bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-semibold text-xs rounded-2xl shadow-md active:scale-95 transition flex items-center justify-center gap-2" onclick="takeLoveScreenshot()">
+<span>📸 Take a screenshot &amp; send it to me, Aachu!</span>
+</button>
+<button class="w-full py-2.5 bg-rose-100/70 hover:bg-rose-100 text-rose-700 font-medium text-xs rounded-2xl transition active:scale-95 flex items-center justify-center gap-1.5" onclick="playLoveFanfare()">
+<span>Replay the Celebration Music 🎶</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Sweet Bottom Footer -->
+<footer class="mt-4 text-center z-10 text-[11px] text-slate-400 font-medium">
+    Made with pure love for Aachu &amp; butterflies in stomach 🦋
+  </footer>
+<script>
+    /* ==========================================================
+       SYNTHESIZED SOUND SYSTEM (Web Audio API - No external files)
+       Cute chime, soft pops, playful dodging boop, and victory fanfare
+       ========================================================== */
+    let audioCtx = null;
+    let isMuted = false;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.getElementById('soundIcon').innerText = isMuted ? '🔇' : '🔊';
+      document.getElementById('soundText').innerText = isMuted ? 'Muted' : 'Sound On';
+      if (!isMuted) playChime();
+    }
+
+    // Gentle pleasant chime (for step transitions and card taps)
+    function playChime(freq = 587.33) { // D5
+      if (isMuted) return;
+      initAudio();
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.5, audioCtx.currentTime + 0.2);
+
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.35);
+      } catch (e) {
+        console.log(e);
+      }
+    }
+
+    // Playful boop for "No" dodge
+    function playBoop() {
+      if (isMuted) return;
+      initAudio();
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(320, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.15);
+
+        gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.15);
+      } catch (e) {}
+    }
+
+    // Joyful Romantic Fanfare Arpeggio for YES
+    function playLoveFanfare() {
+      if (isMuted) return;
+      initAudio();
+      const notes = [
+        { f: 523.25, time: 0.00, dur: 0.25 }, // C5
+        { f: 659.25, time: 0.15, dur: 0.25 }, // E5
+        { f: 783.99, time: 0.30, dur: 0.30 }, // G5
+        { f: 1046.50, time: 0.45, dur: 0.60 } // C6 (high celebration)
+      ];
+
+      notes.forEach(note => {
+        try {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(note.f, audioCtx.currentTime + note.time);
+
+          gain.gain.setValueAtTime(0.25, audioCtx.currentTime + note.time);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + note.time + note.dur);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + note.time);
+          osc.stop(audioCtx.currentTime + note.time + note.dur);
+        } catch (e) {}
+      });
+    }
+
+    /* ==========================================================
+       PAGE NAVIGATION
+       ========================================================== */
+    function goToStep(stepNum) {
+      playChime(659.25);
+      ['step1', 'step2', 'step3', 'step4'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      const target = document.getElementById('step' + stepNum);
+      target.classList.remove('hidden');
+      
+      // Floating hearts burst when reaching proposal or celebration
+      if (stepNum === 3 || stepNum === 4) {
+        spawnFloatingHearts(12);
+      }
+    }
+
+    /* ==========================================================
+       STEP 2: MEMORIES CARD FLIP / ROTATION
+       ========================================================== */
+    const memories = [
+      {
+        emoji: '🤖✨',
+        title: "The First Text: 'Yhan bhi AI' 🤖✨",
+        desc: "Of all the smooth openers in the world, I opened with 'Yhan bhi AI' on that dating app! But you laughed, matched my energy, and turned a quirky line into the sweetest start ever."
+      },
+      {
+        emoji: '💬☕',
+        title: 'From App Matches to Real Life Laughs 💬☕',
+        desc: 'Late-night texts gradually turned into endless calls and effortless hangout dates. Hours felt like minutes, and silence was never awkward with you.'
+      },
+      {
+        emoji: '🌸',
+        title: "Why It's You, Aachu 🌸",
+        desc: 'Your infectious smile, your genuine warmth, and the way your eyes light up when you laugh. You turned into my favorite thought every single morning.'
+      }
+    ];
+
+    let currentMemIndex = 0;
+    function tapNextMemory() {
+      currentMemIndex = (currentMemIndex + 1) % memories.length;
+      playChime(523 + currentMemIndex * 80);
+
+      const mem = memories[currentMemIndex];
+      const card = document.getElementById('memoryCard');
+
+      // Little bounce animation
+      card.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        document.getElementById('cardEmoji').innerText = mem.emoji;
+        document.getElementById('cardTitle').innerText = mem.title;
+        document.getElementById('cardDesc').innerText = mem.desc;
+        document.getElementById('cardCounter').innerText = `${currentMemIndex + 1} of ${memories.length}`;
+        card.style.transform = 'scale(1)';
+      }, 150);
+
+      spawnHeartAtElement(card);
+    }
+
+    /* ==========================================================
+       STEP 3: PLAYFUL DODGING "NO" BUTTON
+       If she tries to hover or tap "No", it dodges gently & shrinks,
+       while the YES button grows bigger and more enticing!
+       ========================================================== */
+    let dodgeCount = 0;
+    const dodgePhrases = [
+      "Aachu, are you sure? 🥺",
+      "Think again, Aachu! 🌸",
+      "Nice try! 😜",
+      "Yhan bhi AI won't allow this! 🤖",
+      "Error 404: No not found ✨",
+      "Destiny says Yes to us! 💖"
+    ];
+
+    function dodgeNo() {
+      playBoop();
+      dodgeCount++;
+
+      const noBtn = document.getElementById('noBtn');
+      const yesBtn = document.getElementById('yesBtn');
+      const hint = document.getElementById('hintText');
+
+      // Random repositioning within a safe range so it stays on screen
+      const maxOffset = 60;
+      const randomX = (Math.random() - 0.5) * maxOffset * 2;
+      const randomY = (Math.random() - 0.5) * maxOffset;
+
+      noBtn.style.transform = `translate(${randomX}px, ${randomY}px) scale(${Math.max(0.75, 1 - dodgeCount * 0.05)})`;
+      noBtn.innerText = dodgePhrases[dodgeCount % dodgePhrases.length];
+
+      // Yes button grows slightly with each attempt
+      const yesScale = Math.min(1.25, 1 + dodgeCount * 0.05);
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      if (dodgeCount >= 2) {
+        hint.innerText = "Notice how the Yes button is waiting for you with open arms, Aachu? 😉";
+        hint.classList.add('text-rose-500', 'font-semibold');
+      }
+
+      spawnHeartAtElement(noBtn, '💔');
+    }
+
+    /* ==========================================================
+       YES CELEBRATION & CONFETTI
+       ========================================================== */
+    function celebrateYes() {
+      playLoveFanfare();
+      goToStep(4);
+      startConfetti();
+      spawnFloatingHearts(30);
+    }
+
+    function takeLoveScreenshot() {
+      alert("Screenshot this screen and send it right now, Aachu! 💌 He's waiting by the phone with the biggest smile!");
+    }
+
+    /* ==========================================================
+       PARTICLE & HEART BURSTS
+       ========================================================== */
+    function spawnHeartAtElement(element, symbol = '💖') {
+      const rect = element.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      createParticle(x, y, symbol);
+    }
+
+    function createParticle(x, y, symbol = '💖') {
+      const p = document.createElement('div');
+      p.className = 'sparkle-heart';
+      p.innerText = symbol;
+      p.style.left = `${x}px`;
+      p.style.top = `${y}px`;
+
+      const dx = (Math.random() - 0.5) * 120 + 'px';
+      const dy = -(Math.random() * 80 + 40) + 'px';
+      const rot = (Math.random() - 0.5) * 60 + 'deg';
+
+      p.style.setProperty('--dx', dx);
+      p.style.setProperty('--dy', dy);
+      p.style.setProperty('--rot', rot);
+
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 1400);
+    }
+
+    function spawnFloatingHearts(count = 15) {
+      const symbols = ['💖', '💕', '✨', '🌸', '🥰', '💌'];
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const x = Math.random() * window.innerWidth;
+          const y = window.innerHeight * 0.7 + Math.random() * 100;
+          const symbol = symbols[Math.floor(Math.random() * symbols.length)];
+          createParticle(x, y, symbol);
+        }, i * 60);
+      }
+    }
+
+    // Touch feedback on whole screen for romantic spark
+    document.addEventListener('pointerdown', (e) => {
+      // Don't trigger if clicked on a button to avoid interference
+      if (e.target.tagName !== 'BUTTON') {
+        createParticle(e.clientX, e.clientY, '✨');
+      }
+    });
+
+    /* ==========================================================
+       CANVAS CONFETTI ENGINE (Self-contained, lightweight)
+       ========================================================== */
+    function startConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.parentElement.offsetWidth;
+      canvas.height = canvas.parentElement.offsetHeight;
+
+      const particles = [];
+      const colors = ['#f43f5e', '#ec4899', '#a855f7', '#fb7185', '#fbbf24', '#34d399'];
+
+      for (let i = 0; i < 70; i++) {
+        particles.push({
+          x: canvas.width / 2,
+          y: canvas.height / 2,
+          w: Math.random() * 8 + 4,
+          h: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 12,
+          vy: (Math.random() - 0.8) * 14,
+          gravity: 0.28,
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 8,
+          alpha: 1
+        });
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = 0;
+
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.rotation += p.vRot;
+          p.alpha -= 0.007;
+
+          if (p.alpha > 0) {
+            active++;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rotation * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          }
+        });
+
+        if (active > 0) {
+          requestAnimationFrame(render);
+        }
+      }
+      render();
+    }
+  </script>
+</body></html>
