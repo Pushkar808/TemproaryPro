@@ -1,0 +1,8 @@
+{
+  "name": "For Aachu — A Lifetime Question",
+  "description": "An interactive romantic love-letter storybook handcrafted for Aachu, from 'Yhan bhi AI' to forever.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
